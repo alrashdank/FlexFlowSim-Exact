@@ -1,0 +1,86 @@
+[
+ {
+  "N": 40,
+  "block": {
+   "opt": 4.600401250642499,
+   "mono_boundary": false,
+   "states_reverting_to_fast": 61,
+   "routes_into_full": 81,
+   "sed_gap": 10.725813571796609,
+   "act_35_5": 0,
+   "act_40_5": null
+  },
+  "redirect": {
+   "opt": 4.603594688651614,
+   "mono_boundary": true,
+   "states_reverting_to_fast": 8,
+   "routes_into_full": 41,
+   "sed_gap": 10.675094389642656,
+   "act_35_5": 1,
+   "act_40_5": null
+  }
+ },
+ {
+  "N": 60,
+  "block": {
+   "opt": 4.603542603480553,
+   "mono_boundary": false,
+   "states_reverting_to_fast": 96,
+   "routes_into_full": 121,
+   "sed_gap": 10.676178887321633,
+   "act_35_5": 1,
+   "act_40_5": 0
+  },
+  "redirect": {
+   "opt": 4.603595151721794,
+   "mono_boundary": true,
+   "states_reverting_to_fast": 11,
+   "routes_into_full": 61,
+   "sed_gap": 10.6751006070814,
+   "act_35_5": 1,
+   "act_40_5": 1
+  }
+ },
+ {
+  "N": 80,
+  "block": {
+   "opt": 4.603594363943184,
+   "mono_boundary": false,
+   "states_reverting_to_fast": 174,
+   "routes_into_full": 161,
+   "sed_gap": 10.67511838201041,
+   "act_35_5": 1,
+   "act_40_5": 1
+  },
+  "redirect": {
+   "opt": 4.603595151716468,
+   "mono_boundary": true,
+   "states_reverting_to_fast": 14,
+   "routes_into_full": 81,
+   "sed_gap": 10.675100608666874,
+   "act_35_5": 1,
+   "act_40_5": 1
+  }
+ },
+ {
+  "N": 120,
+  "block": {
+   "opt": 4.6035951515630815,
+   "mono_boundary": false,
+   "states_reverting_to_fast": 350,
+   "routes_into_full": 241,
+   "sed_gap": 10.675100612315145,
+   "act_35_5": 1,
+   "act_40_5": 1
+  },
+  "redirect": {
+   "opt": 4.60359515171643,
+   "mono_boundary": true,
+   "states_reverting_to_fast": 21,
+   "routes_into_full": 121,
+   "sed_gap": 10.675100608667522,
+   "act_35_5": 1,
+   "act_40_5": 1
+  }
+ }
+]
