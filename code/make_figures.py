@@ -1,6 +1,9 @@
 """Regenerate every figure in the paper with one shared style, at 300 dpi.
-Figures 1, 3, 5 and 6 are drawn from the values reported in Tables 1, 2 and 4 and the
-interaction map; Figures 2, 4 and 7 from the solver output in ../results.
+File names keep the numbering of the first submission. In the revised manuscript
+fig1, fig2, fig3 and fig5 keep their numbers, fig7 is Figure 4, fig4 is Figure 6 and
+fig6 is Figure A.1.
+fig1, fig3, fig5 and fig6 are drawn from the values reported in Tables 2, 3 and 4 and
+the interaction map; fig2, fig4 and fig7 from the solver output in ../results.
 Run from inside code/."""
 import json, os
 import numpy as np
@@ -43,7 +46,7 @@ def fig1():
     ax.plot(x,sed,"-o",color=BLUE,lw=1.8,ms=5,label="Shortest expected delay")
     ax.plot(x,thr,"-s",color=GREEN,lw=1.8,ms=5,label="Tuned routing threshold")
     ax.set_xticks(x); ax.set_xticklabels([f"{v:g}" for v in r])
-    ax.set_xlabel("Speed ratio $r$   (smaller = more heterogeneous)"); ax.set_ylabel("Optimality gap (%)")
+    ax.set_xlabel("Speed ratio $r$   (axis reversed: heterogeneity increases to the right)"); ax.set_ylabel("Optimality gap (%)")
     ax.set_ylim(-0.8,27); ax.legend(loc="upper left"); finish(fig,ax,"fig1_gap_vs_heterogeneity.png")
 def fig3():
     heatmap([[0.0,0.0,0.3,2.3,5.7],[0.0,0.1,0.8,3.4,10.6],[0.0,0.1,0.9,3.3,10.7],

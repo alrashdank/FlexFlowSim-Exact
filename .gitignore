@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 venv/
 .venv/
+# reference cache written by run_plane.py
+results/ref_a*.json

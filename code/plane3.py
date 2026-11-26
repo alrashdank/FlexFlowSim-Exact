@@ -74,8 +74,10 @@ def grids2(N):
 
 
 def policy_sed2(N, mu0, mu1):
+    """SED index, exact ties to the faster server (index 0). The comparison uses a
+    1e-12 tolerance, as tiecheck does, so a tie is not decided by rounding."""
     i, j = grids2(N)
-    return np.where((i + 1) / mu0 <= (j + 1) / mu1, 0, 1).astype(int)
+    return np.where((i + 1) / mu0 <= (j + 1) / mu1 + 1e-12, 0, 1).astype(int)
 
 
 def policy_sq2(N):
@@ -145,9 +147,13 @@ def grids3(N):
 
 
 def pol_sed3(N, mu):
+    """SED index, exact ties to the lowest-indexed (fastest) tied server. A plain
+    argmin lets rounding decide ties when the rates are not exactly representable
+    (a = 0.4 gives mu_2 = 0.16000000000000003), which moved the reported gap."""
     n0, n1, n2 = grids3(N)
     idx = np.stack([(n0 + 1) / mu[0], (n1 + 1) / mu[1], (n2 + 1) / mu[2]], axis=0)
-    return np.argmin(idx, axis=0).astype(int)
+    tied = idx <= idx.min(axis=0) + 1e-12
+    return np.argmax(tied, axis=0).astype(int)
 
 
 def pol_sq3(N):

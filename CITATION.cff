@@ -11,7 +11,7 @@ license: MIT
 repository-code: "https://github.com/alrashdank/FlexFlowSim-Exact"
 preferred-citation:
   type: article
-  title: "How Far Are Dispatching Rules from Optimal? Exact Benchmarks for Heterogeneous Server Selection"
+  title: "How Far Are Dispatching Rules from Optimal? Exact Benchmarks and Their Stability for Heterogeneous Server Selection"
   authors:
     - family-names: Alrashdan
       given-names: Khaled R.

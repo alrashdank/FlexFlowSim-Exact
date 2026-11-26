@@ -1,6 +1,8 @@
 """Two-stage grid search of the linear switching-plane rule
       route to argmin_i (w_i n_i + c_i),  w_0 = 1, c_0 = 0, ties to lower index
-for three servers with speeds (1, a, a^2), rho = 0.8, N = 48.
+for three servers with speeds (1, a, a^2), rho = 0.8, N = 48 (Table 6 of the revised
+manuscript, Table 5 of the first submission). The index and shortest-queue gaps in the
+same table are printed first; exact index ties go to the faster server.
 Stage 1: coarse joint grid over (w1, c1, w2, c2).
 Stage 2: local refinement at half the coarse spacing around the stage-1 best.
 Resumable: every evaluation is appended to plane_grid_a<a>.csv and reused.
@@ -18,9 +20,8 @@ t0 = time.time()
 
 # ---- optimum and reference rules (cached) ----
 ref_file = os.path.join(os.path.dirname(__file__), "..", "results", f"ref_{tag}.json")
-if os.path.exists(ref_file):
-    ref = json.load(open(ref_file))
-else:
+ref = json.load(open(ref_file)) if os.path.exists(ref_file) else {}
+if ref.get("sed_ties") != "exact":   # caches written before the tie fix are recomputed
     opt, polopt, it = solve3(N, lam, mu, tol=1e-8, max_iter=200000)
     pass
     def safe_eval(A):
@@ -32,7 +33,8 @@ else:
     en_sed = safe_eval(pol_sed3(N, mu))
     en_sq = safe_eval(pol_sq3(N))
     en_opt_sor = safe_eval(polopt)
-    ref = dict(a=a, N=N, opt_rvi=opt, opt_sor=en_opt_sor, rvi_iters=it, sed=en_sed, sq=en_sq)
+    ref = dict(a=a, N=N, opt_rvi=opt, opt_sor=en_opt_sor, rvi_iters=it, sed=en_sed, sq=en_sq,
+               sed_ties="exact")
     json.dump(ref, open(ref_file, "w"), indent=1)
 opt = ref["opt_rvi"]
 print(f"[{tag}] opt(RVI)={opt:.6f} opt(SOR on RVI policy)={ref['opt_sor']:.6f} "
