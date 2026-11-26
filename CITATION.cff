@@ -2,6 +2,8 @@ cff-version: 1.2.0
 title: "flexflowsim-exact: exact optimal benchmarks for heterogeneous server selection"
 message: "If you use this software, please cite the accompanying paper."
 type: software
+version: 1.1.0
+date-released: 2026-11-26
 authors:
   - family-names: Alrashdan
     given-names: Khaled R.
