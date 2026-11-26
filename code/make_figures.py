@@ -46,7 +46,7 @@ def fig1():
     ax.plot(x,sed,"-o",color=BLUE,lw=1.8,ms=5,label="Shortest expected delay")
     ax.plot(x,thr,"-s",color=GREEN,lw=1.8,ms=5,label="Tuned routing threshold")
     ax.set_xticks(x); ax.set_xticklabels([f"{v:g}" for v in r])
-    ax.set_xlabel("Speed ratio $r$   (axis reversed: heterogeneity increases to the right)"); ax.set_ylabel("Optimality gap (%)")
+    ax.set_xlabel("Speed ratio $r$  (axis reversed: $r$ decreases, heterogeneity increases, to the right)"); ax.set_ylabel("Optimality gap (%)")
     ax.set_ylim(-0.8,27); ax.legend(loc="upper left"); finish(fig,ax,"fig1_gap_vs_heterogeneity.png")
 def fig3():
     heatmap([[0.0,0.0,0.3,2.3,5.7],[0.0,0.1,0.8,3.4,10.6],[0.0,0.1,0.9,3.3,10.7],
