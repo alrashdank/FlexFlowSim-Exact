@@ -1,6 +1,7 @@
 """Scan the three-server optimality gap across the speed parameter a.
 
-Speeds (1, a, a^2), rho = 0.8, N = 48, blocking boundary, as in Table 5.
+Speeds (1, a, a^2), rho = 0.8, N = 48, blocking boundary, as in Table 6 (Table 5 of the
+first submission). The scan is Figure 4 and Section 4.3 of the revised manuscript.
 At incommensurate a the SED index has no ties, so its policy is unique.
 Round values of a are included to mark the discontinuities.
 

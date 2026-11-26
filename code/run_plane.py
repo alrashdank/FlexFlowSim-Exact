@@ -1,26 +1,32 @@
 """Two-stage grid search of the linear switching-plane rule
       route to argmin_i (w_i n_i + c_i),  w_0 = 1, c_0 = 0, ties to lower index
-for three servers with speeds (1, a, a^2), rho = 0.8, N = 48.
+for three servers with speeds (1, a, a^2), rho = 0.8, N = 48 (Table 6 of the revised
+manuscript, Table 5 of the first submission). The index and shortest-queue gaps in the
+same table are printed first; exact index ties go to the faster server.
 Stage 1: coarse joint grid over (w1, c1, w2, c2).
 Stage 2: local refinement at half the coarse spacing around the stage-1 best.
 Resumable: every evaluation is appended to plane_grid_a<a>.csv and reused.
 Usage: python3 run_plane.py <a> [budget_seconds]
+       python3 run_plane.py <mu1>,<mu2> [budget_seconds]   speeds (1, mu1, mu2), not geometric;
+                                                            files are tagged "triple"
 """
 import sys, os, time, json, itertools
 import numpy as np
 from plane3 import solve3, pol_sed3, pol_sq3, pol_plane3, make_cost3, gap
 from sor3 import stationary_sor
 
-a = float(sys.argv[1]); budget = float(sys.argv[2]) if len(sys.argv) > 2 else 240.0
-N = 48; rho = 0.8; mu = (1.0, a, a * a); lam = rho * sum(mu)
-tag = f"a{a:g}"
+budget = float(sys.argv[2]) if len(sys.argv) > 2 else 240.0
+if "," in sys.argv[1]:
+    m1, m2 = (float(x) for x in sys.argv[1].split(",")); a = None; mu = (1.0, m1, m2); tag = "triple"
+else:
+    a = float(sys.argv[1]); mu = (1.0, a, a * a); tag = f"a{a:g}"
+N = 48; rho = 0.8; lam = rho * sum(mu)
 t0 = time.time()
 
 # ---- optimum and reference rules (cached) ----
 ref_file = os.path.join(os.path.dirname(__file__), "..", "results", f"ref_{tag}.json")
-if os.path.exists(ref_file):
-    ref = json.load(open(ref_file))
-else:
+ref = json.load(open(ref_file)) if os.path.exists(ref_file) else {}
+if ref.get("sed_ties") != "exact":   # caches written before the tie fix are recomputed
     opt, polopt, it = solve3(N, lam, mu, tol=1e-8, max_iter=200000)
     pass
     def safe_eval(A):
@@ -32,7 +38,8 @@ else:
     en_sed = safe_eval(pol_sed3(N, mu))
     en_sq = safe_eval(pol_sq3(N))
     en_opt_sor = safe_eval(polopt)
-    ref = dict(a=a, N=N, opt_rvi=opt, opt_sor=en_opt_sor, rvi_iters=it, sed=en_sed, sq=en_sq)
+    ref = dict(a=a, mu=list(mu), N=N, opt_rvi=opt, opt_sor=en_opt_sor, rvi_iters=it, sed=en_sed, sq=en_sq,
+               sed_ties="exact")
     json.dump(ref, open(ref_file, "w"), indent=1)
 opt = ref["opt_rvi"]
 print(f"[{tag}] opt(RVI)={opt:.6f} opt(SOR on RVI policy)={ref['opt_sor']:.6f} "
@@ -71,7 +78,7 @@ def ev(w1, c1, w2, c2):
     return en
 
 # ---- stage 1: coarse joint grid ----
-s1, s2 = 1.0 / a, 1.0 / (a * a)          # SED slopes (mu0/mu_i)
+s1, s2 = 1.0 / mu[1], 1.0 / mu[2]        # SED slopes (mu0/mu_i)
 o1, o2 = s1 - 1.0, s2 - 1.0              # SED offsets
 W1 = sorted({max(1.0, round(s1 * m, 6)) for m in (0.5, 0.75, 1.0, 1.5)})
 C1 = sorted({round(o1 * m, 6) for m in (0.0, 0.5, 1.0, 2.0)})
@@ -127,6 +134,8 @@ en_rvi, _, it = solve3(N, lam, mu, A=A, tol=1e-8, max_iter=200000)
 res = dict(a=a, N=N, opt=opt, sed_gap=gap(ref['sed'], opt), sq_gap=gap(ref['sq'], opt),
            best=list(best3), en_sor=en3, en_rvi=en_rvi, gap=gap(en3, opt),
            n_evals=len(cache), stage1_best=list(best1), stage2_best=list(best2))
+if a is None:
+    res["mu"] = list(mu)
 json.dump(res, open(os.path.join(os.path.dirname(__file__), "..", "results", f"result_{tag}.json"), "w"), indent=1)
 print(f"[{tag}] RESULT plane (w1,c1,w2,c2)={best3}: E[N]={en3:.5f} (RVI check {en_rvi:.5f}) "
       f"gap={gap(en3,opt):.3f}%   SED {gap(ref['sed'],opt):.2f}%  SQ {gap(ref['sq'],opt):.2f}%   "

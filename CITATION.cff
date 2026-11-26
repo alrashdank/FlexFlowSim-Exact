@@ -2,6 +2,8 @@ cff-version: 1.2.0
 title: "flexflowsim-exact: exact optimal benchmarks for heterogeneous server selection"
 message: "If you use this software, please cite the accompanying paper."
 type: software
+version: 1.1.0
+date-released: 2026-11-26
 authors:
   - family-names: Alrashdan
     given-names: Khaled R.
@@ -11,7 +13,7 @@ license: MIT
 repository-code: "https://github.com/alrashdank/FlexFlowSim-Exact"
 preferred-citation:
   type: article
-  title: "How Far Are Dispatching Rules from Optimal? Exact Benchmarks for Heterogeneous Server Selection"
+  title: "How Far Are Dispatching Rules from Optimal? Exact Benchmarks and Their Stability for Heterogeneous Server Selection"
   authors:
     - family-names: Alrashdan
       given-names: Khaled R.

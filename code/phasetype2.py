@@ -24,10 +24,13 @@ def ph_erlang(mu, k):
     alpha = np.zeros(k); alpha[0] = 1.0
     return alpha, T
 
-def solve_ph(N, lam, ph0, ph1, A=None, tol=1e-7, max_iter=300000, boundary="reflect"):
+def solve_ph(N, lam, ph0, ph1, A=None, tol=1e-7, max_iter=300000, boundary="reflect",
+             V0=None, return_value=False):
     """A None -> optimal (may use phases). A: int array (N+1,N+1) routing map
     (0 = server 0, 1 = server 1), phase-blind rule. Returns (gain, policy, iters)
-    where policy has shape (N+1,N+1,k0,k1) for the optimum."""
+    where policy has shape (N+1,N+1,k0,k1) for the optimum. V0 warm-starts the
+    iteration from a previous relative value function; return_value=True appends
+    the final one to the returned tuple."""
     a0, T0 = ph0; a1, T1 = ph1
     k0, k1 = len(a0), len(a1)
     t0 = -T0.sum(axis=1); t1 = -T1.sum(axis=1)
@@ -36,7 +39,7 @@ def solve_ph(N, lam, ph0, ph1, A=None, tol=1e-7, max_iter=300000, boundary="refl
     Lam = lam + M0 + M1
     n = np.arange(N + 1).astype(float)
     g = n[:, None, None, None] + n[None, :, None, None] + np.zeros((1, 1, k0, k1))
-    V = np.zeros((N + 1, N + 1, k0, k1))
+    V = np.zeros((N + 1, N + 1, k0, k1)) if V0 is None else V0.copy()
     def arr_terms(V):
         # arrival to server 0
         R0 = V.copy()
@@ -95,7 +98,7 @@ def solve_ph(N, lam, ph0, ph1, A=None, tol=1e-7, max_iter=300000, boundary="refl
     if A is None:
         R0, R1 = arr_terms(V)
         pol = np.where(R0 <= R1, 0, 1).astype(np.int8)
-    return rho, pol, it + 1
+    return (rho, pol, it + 1, V) if return_value else (rho, pol, it + 1)
 
 def rule_sed(N, mu0, mu1):
     i = np.arange(N + 1)[:, None]; j = np.arange(N + 1)[None, :]
