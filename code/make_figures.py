@@ -109,7 +109,9 @@ def fig7():
         ax.plot([z["a"]],[z["sed_fast"]],"x",color=RED,ms=6.5,mew=1.4,label="commensurate $a$, ties to faster" if k==0 else None)
         ax.plot([z["a"]],[z["sed_slow"]],"+",color=RED,ms=7.5,mew=1.4,label="commensurate $a$, ties to slower" if k==0 else None)
     ax.set_xlabel("Speed parameter $a$, servers $(1, a, a^2)$"); ax.set_ylabel("Optimality gap (%)")
-    ax.set_ylim(0,13.5); ax.legend(loc="upper right"); finish(fig,ax,"fig7_rate_scan.png")
+    ax.set_ylim(0,13.5)
+    ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.2),ncol=2,columnspacing=1.4,handletextpad=0.5)   # below the axes: clear of the data
+    finish(fig,ax,"fig7_rate_scan.png")
 if __name__=="__main__":
     print("regenerating all figures at 300 dpi")
     for f in (fig1,fig2,fig3,fig4,fig5,fig6,fig7): f()
