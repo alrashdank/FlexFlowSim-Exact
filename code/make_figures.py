@@ -82,7 +82,7 @@ def fig2():
     ax.set_xlabel("Fast-server queue  $n_0$"); ax.set_ylabel("Slow-server queue  $n_1$")
     ax.text(23,8.6,"route to fast",fontsize=10,color="#555555")
     ax.text(27,3.1,"optimal:\nroute to slow",fontsize=10,color="#1f4e79")
-    ax.legend(loc="upper left",bbox_to_anchor=(0.005,0.99)); finish(fig,ax,"fig2_optimal_policy.png")
+    ax.legend(loc="upper right"); finish(fig,ax,"fig2_optimal_policy.png")   # upper right: clear of the threshold line
 def fig4():
     rows=sorted(json.load(open(os.path.join(RES,"variability_rows.json"))),key=lambda z:z["cv"])
     cv=[z["cv"] for z in rows]; g=[z["sed_gap"] for z in rows]

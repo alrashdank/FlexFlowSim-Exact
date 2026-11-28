@@ -14,6 +14,8 @@ QL = [["queue_length_search.py", "erlang", "4", "--max-sweeps", "2"], ["queue_le
 # (name, list of commands, skipped in quick mode)
 steps = [("Appendix A reduction check", [["reduction_check.py"]], False),
          ("Section 3.2 and Appendix A, boundary conventions", [["boundary_check.py"]], False),
+         ("Table A.1 and the Appendix A validation checks",
+          [["appendix_checks.py"] + (["--quick"] if quick else [])], False),
          ("Tables 2 and 3", [["tables_1_2.py"] + (["--quick"] if quick else ["--with-095"])], False),
          ("Table 4, cross-objective transfer, disagreement frequencies", [["objectives.py"]], False),
          ("Table 5 without its last column, and Figure 6", [["table_3.py"] + (["--no-tuning"] if quick else [])], False),
