@@ -1,4 +1,4 @@
-"""Two-server rate scan: Section 4.3 and Table A.5 of the revised manuscript.
+"""Two-server rate scan: Section 4.3 and Table A.4 of the revised manuscript.
 Speed ratio r from 0.12 to 0.45 in steps of 0.005, plus 1/3, at rho = 0.8 and N = 60
 (blocking boundary). For each r: the exact optimum, the SED index recomputed at that
 r under ties to the faster and to the slower server, and the two-parameter rule held

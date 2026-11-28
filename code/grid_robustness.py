@@ -1,7 +1,7 @@
-"""Table A.4: the two-parameter switching-curve rule retuned at every cell of a
+"""Table S1: the two-parameter switching-curve rule retuned at every cell of a
 sixteen-cell grid (loads 0.5, 0.6, 0.7, 0.8 by speed ratios 0.2, 0.3, 0.4, 0.6;
 N = 60, linear cost), with the SED index and the tuned one-parameter threshold for
-comparison. The two-parameter search is the 176-pair search of Appendix A (slope 1
+comparison. The two-parameter search is the 176-pair search of the Supplementary Material (slope 1
 to 6 in steps of 0.5, offset 0 to 15); the best pair with an integer slope is
 recorded as well, because the two differ at mild heterogeneity.
 Writes ../results/grid_robustness.json. About six minutes."""

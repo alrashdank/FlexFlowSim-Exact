@@ -1,7 +1,7 @@
 """Regenerate every figure in the paper with one shared style, at 300 dpi.
 File names keep the numbering of the first submission. In the revised manuscript
 fig1, fig2, fig3 and fig5 keep their numbers, fig7 is Figure 4, fig4 is Figure 6 and
-fig6 is Figure A.1.
+fig6 is Figure S1.
 fig1, fig3, fig5 and fig6 are drawn from the values reported in Tables 2, 3 and 4 and
 the interaction map; fig2, fig4 and fig7 from the solver output in ../results.
 Run from inside code/."""
