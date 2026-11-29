@@ -3,7 +3,7 @@ title: "flexflowsim-exact: exact optimal benchmarks for heterogeneous server sel
 message: "If you use this software, please cite the accompanying paper."
 type: software
 version: 1.1.0
-date-released: 2026-11-26
+date-released: 2026-11-29
 authors:
   - family-names: Alrashdan
     given-names: Khaled R.
