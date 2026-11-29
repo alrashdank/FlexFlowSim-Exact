@@ -1,7 +1,7 @@
 """Regenerate every figure in the paper with one shared style, at 300 dpi.
 File names keep the numbering of the first submission. In the revised manuscript
 fig1, fig2, fig3 and fig5 keep their numbers, fig7 is Figure 4, fig4 is Figure 6 and
-fig6 is Figure A.1.
+fig6 is Figure S1.
 fig1, fig3, fig5 and fig6 are drawn from the values reported in Tables 2, 3 and 4 and
 the interaction map; fig2, fig4 and fig7 from the solver output in ../results.
 Run from inside code/."""
@@ -82,7 +82,7 @@ def fig2():
     ax.set_xlabel("Fast-server queue  $n_0$"); ax.set_ylabel("Slow-server queue  $n_1$")
     ax.text(23,8.6,"route to fast",fontsize=10,color="#555555")
     ax.text(27,3.1,"optimal:\nroute to slow",fontsize=10,color="#1f4e79")
-    ax.legend(loc="upper left",bbox_to_anchor=(0.005,0.99)); finish(fig,ax,"fig2_optimal_policy.png")
+    ax.legend(loc="upper right"); finish(fig,ax,"fig2_optimal_policy.png")   # upper right: clear of the threshold line
 def fig4():
     rows=sorted(json.load(open(os.path.join(RES,"variability_rows.json"))),key=lambda z:z["cv"])
     cv=[z["cv"] for z in rows]; g=[z["sed_gap"] for z in rows]
@@ -109,7 +109,9 @@ def fig7():
         ax.plot([z["a"]],[z["sed_fast"]],"x",color=RED,ms=6.5,mew=1.4,label="commensurate $a$, ties to faster" if k==0 else None)
         ax.plot([z["a"]],[z["sed_slow"]],"+",color=RED,ms=7.5,mew=1.4,label="commensurate $a$, ties to slower" if k==0 else None)
     ax.set_xlabel("Speed parameter $a$, servers $(1, a, a^2)$"); ax.set_ylabel("Optimality gap (%)")
-    ax.set_ylim(0,13.5); ax.legend(loc="upper right"); finish(fig,ax,"fig7_rate_scan.png")
+    ax.set_ylim(0,13.5)
+    ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.2),ncol=2,columnspacing=1.4,handletextpad=0.5)   # below the axes: clear of the data
+    finish(fig,ax,"fig7_rate_scan.png")
 if __name__=="__main__":
     print("regenerating all figures at 300 dpi")
     for f in (fig1,fig2,fig3,fig4,fig5,fig6,fig7): f()

@@ -4,7 +4,7 @@ two-parameter switching-curve rule. Also the cross-objective transfer quoted in
 Section 5.1 (the pair tuned on the linear cost applied unchanged to the other two)
 and the disagreement frequencies quoted in Section 4.1 (share of time the system
 spends in states where a rule routes differently from the optimal policy), and the
-cells of the interaction map, Figure A.1 (SED gap by objective and speed ratio).
+cells of the interaction map, Figure S1 (SED gap by objective and speed ratio).
 Writes ../results/objectives.json. About four minutes."""
 import json, os, time
 import numpy as np
@@ -14,7 +14,7 @@ N, r, rho, TOL = 60, 0.2, 0.8, 1e-9
 lam = rho * (1.0 + r)
 i, j = grids2(N); n = (i + j).astype(float)
 costs = {"linear": n, "convex": n ** 2, "tail": (n > 8).astype(float)}
-PAIRS = [(float(a), int(b)) for a in np.arange(1.0, 6.01, 0.5) for b in range(16)]   # the 176 pairs of Appendix A
+PAIRS = [(float(a), int(b)) for a in np.arange(1.0, 6.01, 0.5) for b in range(16)]   # the 176 pairs of the Supplementary Material
 thr = lambda T: (i - j >= T).astype(int)
 t0 = time.time(); out = {}
 print("Table 4 (r = 0.2, rho = 0.8, N = 60)")
@@ -53,7 +53,7 @@ for label, A in (("sed", policy_sed2(N, 1.0, r)), ("threshold", thr(out["linear"
     out["disagreement"][label] = rec
     print(f"  {label} routes differently from the optimum {rec['mass_percent']:.1f}% of the time; "
           f"mean jobs in those states {rec['mean_jobs']:.2f} (overall {out['disagreement']['mean_jobs_overall']:.2f})")
-print("Figure A.1: SED gap by objective and speed ratio (rho = 0.8, N = 60)")
+print("Figure S1: SED gap by objective and speed ratio (rho = 0.8, N = 60)")
 RS = (1.0, 0.8, 0.6, 0.4, 0.3, 0.2)
 out["interaction"] = {"r": list(RS)}
 for name in ("tail", "convex", "linear"):

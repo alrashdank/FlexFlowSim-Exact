@@ -1,10 +1,10 @@
 """Three supplementary two-server computations.
 (i)   Table A.2: Table 2 repeated with the arrival rate held fixed at lambda = 0.96
       (its value at r = 0.2, rho = 0.8), so that the load varies with r.
-(ii)  Table A.6: the two-parameter rule held fixed at (a, b) = (4, 2), tuned at
+(ii)  Table A.5: the two-parameter rule held fixed at (a, b) = (4, 2), tuned at
       r = 0.2 and rho = 0.8, scored against the optimum when both the speed ratio
       and the load are displaced.
-(iii) Appendix A: a wider (a, b) search for the hyperexponential rows of Table 5,
+(iii) Supplementary Material: a wider (a, b) search for the hyperexponential rows of Table 5,
       to check that the reported values are not artefacts of the search range.
 Writes ../results/transfer_extra.json. About ten minutes."""
 import json, os, time
@@ -21,7 +21,7 @@ for r in (0.2, 0.3, 0.4, 0.6, 0.8, 1.0):
     opt = solve2(N, lam, 1.0, r, tol=1e-10)[0]
     sed = gap(solve2(N, lam, 1.0, r, p0=p0_sed2(N, 1.0, r, "fast"), tol=1e-10)[0], opt)
     sq = gap(solve2(N, lam, 1.0, r, p0=p0_sq2(N, "fast"), tol=1e-10)[0], opt)
-    th = min(gap(solve2(N, lam, 1.0, r, p0=p0_thresh2(N, T), tol=1e-9)[0], opt) for T in range(0, 12))
+    th = min(gap(solve2(N, lam, 1.0, r, p0=p0_thresh2(N, T), tol=1e-9)[0], opt) for T in range(0, 41))
     rows.append(dict(r=r, rho=lam / (1 + r), opt=opt, sed=sed, sq=sq, thresh=th))
     print(f"  r={r:.1f} rho={lam/(1+r):.3f} optimum {opt:.4f}  SED {sed:.2f}%  threshold {th:.2f}%  SQ {sq:.2f}%   [{time.time()-t0:.0f}s]", flush=True)
 out["fixed_lambda"] = rows
