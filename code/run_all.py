@@ -33,6 +33,7 @@ steps = [("Appendix A reduction check", [["reduction_check.py"]], False),
                                                  ["calibration_sim.py", "0.4", "0.7"]], True),
          ("Table 5, last column, threshold search", QL, True),
          ("Table 5, last column, single-state changes from three starts", FLIP, True),
+         ("Table S2, truncation sensitivity of Table 5", [["ph_truncation_check.py"]], True),
          ("Figures", [["make_figures.py"]], False)]
 t0 = time.time()
 for name, cmds, long_step in steps:
