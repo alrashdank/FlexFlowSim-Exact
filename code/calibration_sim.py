@@ -3,8 +3,11 @@ Truth: two servers, mu0 = 1, mu1 = r, load rho, exponential service.
 In each of 100 replications
   1. lambda, mu0 and mu1 are estimated from n i.i.d. interarrival / service samples each;
   2. all 176 (a, b) pairs are simulated at the ESTIMATED rates with common random
-     numbers for L arrivals (uniformized jump chain, no buffer limit, first tenth
-     discarded) and the pair with the smallest simulated E[N] is selected;
+     numbers for a run of nominally L arrivals (uniformized jump chain, no buffer
+     limit, first tenth discarded) and the pair with the smallest simulated E[N] is
+     selected. The number of steps, L (lam + mu0 + mu1) / lam, is set from the TRUE
+     rates, so L is the expected number of arrivals at the true operating point; at
+     the estimated rates the realized number differs by the estimation error;
   3. the selected pair is scored EXACTLY at the true rates (N = 60, blocking).
 The optimum enters in step 3 only, to report the gap. The comparator is the SED index
 rebuilt from the same estimated rates and scored in the same way.

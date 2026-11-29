@@ -1,11 +1,11 @@
 """
 plane3.py
 =========
-Independent reimplementation (written 2026-09-07, code archive not available in
-this sandbox) of the exact heterogeneous-routing solvers used in the manuscript,
-plus the linear switching-plane rule for three servers.
+Exact solvers for routing to K heterogeneous parallel servers, written independently
+of the two-server solver in tiecheck.py, plus the linear switching-plane rule for
+three servers.
 
-Model (as in slow_server_gono_go.py / expF.py):
+Model:
   Poisson arrivals (rate lam) routed ON ARRIVAL to one of K parallel exponential
   servers with dedicated FCFS queues, no jockeying. State n = (n_0,...,n_{K-1}),
   each n_i in 0..N (per-queue truncation; an arrival routed to a full queue is
