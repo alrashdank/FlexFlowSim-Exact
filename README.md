@@ -74,9 +74,9 @@ result files of the corresponding full runs.
 |---|---|---|
 | Table 2; Table 3 (load 0.95 with `--with-095`); both under each tie rule | `tables_1_2.py` | `tie_table1.json`, `tie_table2.json` |
 | Table 4; cross-objective transfer (Section 5.1); disagreement frequencies (Section 4.1); cells of Figure S1 | `objectives.py` | `objectives.json` |
-| Table 5 except its last column; Figure 6 | `table_3.py` | `variability_rows.json` |
-| Table 5, last column, first stage (one threshold per slow-queue length) | `queue_length_search.py <h2 or erlang> <CV or k>` | `ql_search_*.json` |
-| Table 5, last column, second stage (every single-state change, three starting policies) | `ql_flip_check.py <h2 or erlang> <CV or k> [--start search, linear or sed]` | `ql_flip_*.json` |
+| Table 5, first four columns; Figure 6 | `table_3.py` | `variability_rows.json` |
+| Table 5, best queue-length policy found, first stage (one threshold per slow-queue length) | `queue_length_search.py <h2 or erlang> <CV or k>` | `ql_search_*.json` |
+| Table 5, best queue-length policy found, second stage (every single-state change, three starting policies) | `ql_flip_check.py <h2 or erlang> <CV or k> [--start search, linear or sed]` | `ql_flip_*.json` |
 | Table 5, interval for the SED gap against the queue-length optimum | no script: from the two gaps of that row, 100 ((1 + SED gap) / (1 + best queue-length gap) - 1) to the SED gap, gaps as fractions | `ql_flip_*.json` (`start_gap` of the run started from SED, and the smallest `final_gap`) |
 | Table S2, truncation sensitivity of Table 5 (N = 48, 72, 96) | `ph_truncation_check.py` | `ph_truncation.json` |
 | Table 6 | `run_plane.py <a>` for a = 0.8, 0.7, 0.6, 0.5, 0.4; final row `run_plane.py 0.5379,0.2113` | `result_a*.json`, `plane_grid_a*.csv`, `result_triple.json`, `plane_grid_triple.csv` |

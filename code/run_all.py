@@ -31,8 +31,8 @@ steps = [("Appendix A reduction check", [["reduction_check.py"]], False),
          ("Tables A.2 and A.5, wider search for Table 5", [["transfer_extra.py"]], True),
          ("Table 7, calibration by simulation", [["calibration_sim.py", "0.2", "0.8", "--extra"],
                                                  ["calibration_sim.py", "0.4", "0.7"]], True),
-         ("Table 5, last column, threshold search", QL, True),
-         ("Table 5, last column, single-state changes from three starts", FLIP, True),
+         ("Table 5, best queue-length policy, threshold search", QL, True),
+         ("Table 5, best queue-length policy, single-state changes from three starts", FLIP, True),
          ("Table S2, truncation sensitivity of Table 5", [["ph_truncation_check.py"]], True),
          ("Figures", [["make_figures.py"]], False)]
 t0 = time.time()
